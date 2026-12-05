@@ -1,0 +1,6 @@
+{
+  "project_name": "abhinav-enterprises",
+  "mode": "autonomous",
+  "granularity": "standard",
+  "stack": "react-vite-tailwind-js"
+}
