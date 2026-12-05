@@ -112,16 +112,16 @@ export function HomePage() {
 
           {/* Minimal Centered Text & Two Actions Only */}
           <div className="relative z-10 site-shell pt-16 flex flex-col items-center justify-center text-center">
-            <h1 className="font-display text-xl sm:text-2xl md:text-[1.75rem] lg:text-[2.05rem] font-semibold text-white leading-[1.45] max-w-4xl tracking-tight drop-shadow-sm">
+            <h1 className="font-display text-sm sm:text-base md:text-lg lg:text-[1.125rem] font-medium text-white/95 leading-relaxed max-w-2xl tracking-normal drop-shadow-sm">
               Abhinav Enterprises delivers disciplined execution across Highways, Bridges,
               Residential, Commercial, Industrial &amp; Turnkey Civil Infrastructure—engineered for
               structural resilience and on-schedule handover.
             </h1>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-lg bg-brand-gold hover:bg-brand-gold-dark text-brand-ink font-bold text-sm px-7 py-3.5 min-h-[48px] shadow-lg transition-colors"
+                className="group inline-flex items-center gap-2 rounded-lg bg-brand-gold hover:bg-brand-gold-dark text-brand-ink font-bold text-xs sm:text-sm px-5 py-2.5 min-h-[44px] shadow-lg transition-colors"
               >
                 <span>Contact Us</span>
                 <ChevronRight
@@ -132,7 +132,7 @@ export function HomePage() {
 
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 rounded-lg bg-brand-green/90 hover:bg-brand-green text-white border border-white/35 font-bold text-sm px-7 py-3.5 min-h-[48px] shadow-lg backdrop-blur-xs transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-green/90 hover:bg-brand-green text-white border border-white/35 font-bold text-xs sm:text-sm px-5 py-2.5 min-h-[44px] shadow-lg backdrop-blur-xs transition-colors"
               >
                 <span>Projects</span>
                 <ArrowUpRight className="w-4 h-4 text-brand-gold" aria-hidden="true" />
