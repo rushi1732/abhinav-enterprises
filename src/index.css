@@ -69,10 +69,12 @@
   }
 }
 
-/* Full-display fluid container with minimal bezel breathing room */
+/* Balanced corporate shell with comfortable left/right breathing room */
 .site-shell {
   width: 100%;
-  padding-inline: clamp(1rem, 1.5vw, 2rem);
+  max-width: 1360px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
 }
 
 /* Accessible visually hidden utility */

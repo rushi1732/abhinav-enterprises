@@ -20,22 +20,24 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 ## Current Position
 Phase: 4 of 4 (Live Chrome QA & Visual Polish)
 Plan: 1 of 1 in current phase
-Status: Scaled down hero height, header height, card proportions, and section rhythm while keeping full-width edge-to-edge display
-Last activity: 2026-12-05 — Applied compact full-display scale pass across HomePage, Navbar, PageHeader, Footer, and inner pages ("thoda chota kar").
+Status: Adjusted .site-shell to max-width 1360px with balanced left/right side margins; committed locally and ready to push to GitHub once remote URL is provided
+Last activity: 2026-12-05 — Updated .site-shell in src/index.css to add balanced left/right margin breathing room while keeping full-bleed background bands.
 
 Progress: [███████░░░] 75%
 
 ## Accumulated Context
 ### Decisions
-- Tuned Hero height (`lg:h-[385px] xl:h-[410px]` collage, tighter padding, `2.15rem–2.45rem` display title) and 4-column desktop grids (`xl:grid-cols-4`) so the full-width layout fits cleanly inside one desktop viewport without oversized elements.
+- Balanced full-bleed section backgrounds (`w-full`) with `.site-shell` (`max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.5rem)`) to keep compact alignment and comfortable left/right side space.
 
 ### Pending Todos
+- Push `main` branch to GitHub once user provides the target remote repository URL.
 - Complete automated live Chrome QA across `320px`–`1920px` once `chrome://inspect/#remote-debugging` is enabled by the user.
 
 ### Blockers/Concerns
+- Missing GitHub remote (`origin`) URL and `gh` CLI to create/push remote repository.
 - Chrome DevTools MCP `--autoConnect` requires the user to enable remote debugging at `chrome://inspect/#remote-debugging` in Chrome.
 
 ## Session Continuity
-Last session: 2026-12-05 16:59
-Stopped at: Live preview updated with compact full-width build at http://127.0.0.1:4173
+Last session: 2026-12-05 17:02
+Stopped at: Live preview updated at http://127.0.0.1:4173 and Git commit created on main
 Resume file: None
