@@ -20,24 +20,23 @@ See: `.planning/PROJECT.md` (updated 2026-12-05)
 ## Current Position
 Phase: 4 of 4 (Live Chrome QA & Visual Polish)
 Plan: 1 of 1 in current phase
-Status: Adjusted .site-shell to max-width 1360px with balanced left/right side margins; committed locally and ready to push to GitHub once remote URL is provided
-Last activity: 2026-12-05 — Updated .site-shell in src/index.css to add balanced left/right margin breathing room while keeping full-bleed background bands.
+Status: Implemented full-screen 4-image auto-rotating hero slideshow with transparent top navbar and minimal centered statement + Contact Us / Projects actions; pushed to GitHub main
+Last activity: 2026-12-05 — Updated HomePage.jsx and Navbar.jsx per user design direction.
 
 Progress: [███████░░░] 75%
 
 ## Accumulated Context
 ### Decisions
-- Balanced full-bleed section backgrounds (`w-full`) with `.site-shell` (`max-width: 1360px; margin-inline: auto; padding-inline: clamp(1rem, 3vw, 2.5rem)`) to keep compact alignment and comfortable left/right side space.
+- Home Hero now uses a full-bleed `100dvh` 4-image auto-crossfade slideshow (`hero-highway.webp`, `hero-bridge.webp`, `hero-commercial.webp`, `service-industrial.webp`) with transparent fixed overlay header (`Navbar.jsx`), minimal centered copy + `Contact Us` and `Projects` buttons, and WCAG 2.2.2 Pause/Play control.
+- Client logo placeholder slots moved cleanly into a dedicated strip below Company Statistics on `HomePage.jsx`.
 
 ### Pending Todos
-- Push `main` branch to GitHub once user provides the target remote repository URL.
-- Complete automated live Chrome QA across `320px`–`1920px` once `chrome://inspect/#remote-debugging` is enabled by the user.
+- Optional automated Chrome DevTools QA pass across viewports if user enables `chrome://inspect/#remote-debugging`.
 
 ### Blockers/Concerns
-- Missing GitHub remote (`origin`) URL and `gh` CLI to create/push remote repository.
-- Chrome DevTools MCP `--autoConnect` requires the user to enable remote debugging at `chrome://inspect/#remote-debugging` in Chrome.
+- Chrome DevTools MCP `--autoConnect` requires user opt-in at `chrome://inspect/#remote-debugging`.
 
 ## Session Continuity
-Last session: 2026-12-05 17:02
-Stopped at: Live preview updated at http://127.0.0.1:4173 and Git commit created on main
+Last session: 2026-12-05 17:34
+Stopped at: Live preview updated at http://127.0.0.1:4173 and pushed to origin/main
 Resume file: None

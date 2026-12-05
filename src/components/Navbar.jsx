@@ -38,6 +38,8 @@ export function Navbar() {
   const closeTimerRef = useRef(null);
 
   const openMenu = menuState?.path === pathname ? menuState.key : null;
+  const isHome = pathname === '/';
+  const isTransparent = isHome && !scrolled;
   const isCompanyActive = ['/about', '/clients', '/certifications'].includes(pathname);
   const isExpertiseActive = ['/expertise', '/services'].includes(pathname);
 
@@ -95,18 +97,28 @@ export function Navbar() {
     );
   };
 
-  const navLinkClass = ({ isActive }) =>
-    `relative inline-flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold transition-colors rounded-md ${
+  const navLinkClass = ({ isActive }) => {
+    if (isTransparent) {
+      return `relative inline-flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold transition-colors rounded-md ${
+        isActive
+          ? 'text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+          : 'text-white/90 hover:text-brand-gold hover:bg-white/10'
+      }`;
+    }
+    return `relative inline-flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold transition-colors rounded-md ${
       isActive
-        ? 'text-brand-green after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+        ? 'text-brand-green after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
         : 'text-brand-slate hover:text-brand-green hover:bg-brand-canvas'
     }`;
+  };
 
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 w-full transition-all duration-300 bg-white/95 backdrop-blur-md border-b ${
-        scrolled ? 'border-brand-border shadow-sm' : 'border-brand-border/60'
+      className={`${isHome ? 'fixed top-0 inset-x-0' : 'sticky top-0'} z-40 w-full transition-all duration-300 ${
+        isTransparent
+          ? 'bg-transparent border-b border-white/15 text-white'
+          : 'bg-white/95 backdrop-blur-md border-b border-brand-border shadow-sm text-brand-ink'
       }`}
     >
       <a href="#main-content" className="skip-link visually-hidden">
@@ -117,7 +129,7 @@ export function Navbar() {
         <div className="flex h-[68px] items-center justify-between gap-4">
           {/* Left: Brand Logo */}
           <div className="shrink-0">
-            <BrandLogo />
+            <BrandLogo variant={isTransparent ? 'dark' : 'light'} />
           </div>
 
           {/* Center: Single semantic primary nav on desktop */}
@@ -141,9 +153,13 @@ export function Navbar() {
                   aria-controls="company-dropdown"
                   onClick={() => toggleDropdown('company')}
                   className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold transition-colors rounded-md cursor-pointer ${
-                    isCompanyActive
-                      ? 'text-brand-green after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
-                      : 'text-brand-slate hover:text-brand-green hover:bg-brand-canvas'
+                    isTransparent
+                      ? isCompanyActive
+                        ? 'text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+                        : 'text-white/90 hover:text-brand-gold hover:bg-white/10'
+                      : isCompanyActive
+                        ? 'text-brand-green after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+                        : 'text-brand-slate hover:text-brand-green hover:bg-brand-canvas'
                   }`}
                 >
                   <span>Company</span>
@@ -202,9 +218,13 @@ export function Navbar() {
                   aria-controls="expertise-dropdown"
                   onClick={() => toggleDropdown('expertise')}
                   className={`relative inline-flex items-center gap-1 px-2.5 py-1.5 text-sm font-semibold transition-colors rounded-md cursor-pointer ${
-                    isExpertiseActive
-                      ? 'text-brand-green after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
-                      : 'text-brand-slate hover:text-brand-green hover:bg-brand-canvas'
+                    isTransparent
+                      ? isExpertiseActive
+                        ? 'text-white after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+                        : 'text-white/90 hover:text-brand-gold hover:bg-white/10'
+                      : isExpertiseActive
+                        ? 'text-brand-green after:absolute after:left-2.5 after:right-2.5 after:bottom-0.5 after:h-0.5 after:bg-brand-gold after:rounded-full'
+                        : 'text-brand-slate hover:text-brand-green hover:bg-brand-canvas'
                   }`}
                 >
                   <span>Expertise</span>
@@ -275,9 +295,14 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-4 shrink-0">
             <a
               href={siteConfig.contact.phoneHref}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-brand-slate hover:text-brand-green transition-colors"
+              className={`inline-flex items-center gap-2 text-sm font-semibold transition-colors ${
+                isTransparent ? 'text-white/95 hover:text-brand-gold' : 'text-brand-slate hover:text-brand-green'
+              }`}
             >
-              <Phone className="w-4 h-4 text-brand-green" aria-hidden="true" />
+              <Phone
+                className={`w-4 h-4 ${isTransparent ? 'text-brand-gold' : 'text-brand-green'}`}
+                aria-hidden="true"
+              />
               <span className="hidden xl:inline">{siteConfig.contact.phoneDisplay}</span>
               <span className="xl:hidden">Call Office</span>
             </a>
@@ -310,7 +335,11 @@ export function Navbar() {
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               aria-controls="mobile-nav-drawer"
-              className="inline-flex items-center justify-center rounded-lg border border-brand-border bg-brand-canvas text-brand-green min-w-[44px] min-h-[44px] px-3 hover:bg-brand-green hover:text-white transition-colors cursor-pointer"
+              className={`inline-flex items-center justify-center rounded-lg border min-w-[44px] min-h-[44px] px-3 transition-colors cursor-pointer ${
+                isTransparent
+                  ? 'border-white/35 bg-black/25 text-white hover:bg-brand-gold hover:text-brand-ink'
+                  : 'border-brand-border bg-brand-canvas text-brand-green hover:bg-brand-green hover:text-white'
+              }`}
             >
               <Menu className="w-5 h-5" aria-hidden="true" />
               <span className="sr-only">Menu</span>

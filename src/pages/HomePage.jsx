@@ -1,7 +1,5 @@
-import { useState, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { useGSAP } from '@gsap/react';
-import gsap from 'gsap';
 import { motion } from 'motion/react';
 import {
   ChevronRight,
@@ -15,6 +13,8 @@ import {
   ShieldCheck,
   Clock,
   Award,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
@@ -30,6 +30,25 @@ import { RevealSection } from '../components/MotionPrimitives';
 import { ServiceIcon } from '../components/ServiceIcon';
 import { InquiryBanner } from '../components/InquiryBanner';
 
+const heroSlides = [
+  {
+    src: '/images/hero-highway.webp',
+    alt: 'Multi-lane expressway interchange and concrete flyover constructed for regional corridor connectivity',
+  },
+  {
+    src: '/images/hero-bridge.webp',
+    alt: 'Prestressed concrete and cable-stayed river bridge engineering at sunrise',
+  },
+  {
+    src: '/images/hero-commercial.webp',
+    alt: 'Modern commercial concrete and steel tower construction with tower cranes',
+  },
+  {
+    src: '/images/service-industrial.webp',
+    alt: 'Large-scale industrial manufacturing facility and pre-engineered logistics infrastructure park',
+  },
+];
+
 export function HomePage() {
   useDocumentMeta(
     'Civil Construction & Infrastructure EPC',
@@ -37,33 +56,20 @@ export function HomePage() {
   );
 
   const [activeServiceCat, setActiveServiceCat] = useState('All Services');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
   const heroRef = useRef(null);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('.hero-stagger', {
-          y: 18,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || isPaused) return;
 
-        gsap.from('.hero-collage-panel', {
-          scale: 0.98,
-          opacity: 0,
-          duration: 0.85,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: heroRef }
-  );
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % heroSlides.length);
+    }, 4500);
+
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
   const filteredServices =
     activeServiceCat === 'All Services'
@@ -74,165 +80,104 @@ export function HomePage() {
 
   return (
     <div>
-      {/* 1. CONCORD-INSPIRED FULL-DISPLAY COMPACT HERO SECTION */}
+      {/* 1. FULL-SCREEN 4-IMAGE AUTO-SLIDESHOW HERO WITH TRANSPARENT HEADER & MINIMAL CENTER CONTENT */}
       <section
         ref={heroRef}
-        className="relative w-full bg-brand-canvas overflow-hidden"
-        aria-label="Introduction and Key Capabilities"
+        className="relative w-full overflow-hidden bg-brand-green-dark"
+        aria-label="Infrastructure Showcase"
       >
-        <div className="relative w-full border-b border-brand-border/80 pt-5 sm:pt-7 lg:pt-8 pb-6 sm:pb-8 overflow-hidden">
-          <div className="site-shell relative">
-            {/* Decorative Subtle Architectural Contour SVG (Non-intrusive) */}
-            <svg
-              aria-hidden="true"
-              className="pointer-events-none hidden lg:block absolute right-4 top-2 w-52 h-52 text-brand-gold/25"
-              viewBox="0 0 200 200"
-              fill="none"
-            >
-              <path
-                d="M190 10C130 35 155 110 95 140C55 160 25 145 10 190"
-                stroke="currentColor"
-                strokeWidth="1.25"
-              />
-              <polygon points="36,44 54,36 44,54" fill="currentColor" />
-            </svg>
+        <div className="relative w-full h-[100dvh] min-h-[540px] max-h-[920px] flex items-center justify-center">
+          {/* Background 4-Image Automatic Crossfade Slideshow */}
+          <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+            {heroSlides.map((slide, idx) => {
+              const isCurrent = idx === activeSlide;
+              return (
+                <img
+                  key={slide.src}
+                  src={slide.src}
+                  alt={slide.alt}
+                  width={1376}
+                  height={768}
+                  fetchPriority={idx === 0 ? 'high' : undefined}
+                  loading="eager"
+                  className={`absolute inset-0 h-full w-full object-cover object-center transition-all duration-1000 ease-out ${
+                    isCurrent ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                  }`}
+                />
+              );
+            })}
+            {/* Clean atmospheric dark scrim ensuring header and center text contrast */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#091810]/70 via-[#0d1f16]/45 to-[#091810]/75" />
+          </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-              {/* Left Column: Headline, Intro, CTAs, Client Placeholders */}
-              <div className="lg:col-span-6 space-y-4">
-                <p className="hero-stagger inline-flex items-center gap-2 rounded-full bg-white border border-brand-border px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-green shadow-2xs">
-                  <span className="w-2 h-2 rounded-full bg-brand-gold" aria-hidden="true" />
-                  <span>Civil Construction &amp; Infrastructure EPC</span>
-                </p>
+          {/* Minimal Centered Text & Two Actions Only */}
+          <div className="relative z-10 site-shell pt-16 flex flex-col items-center justify-center text-center">
+            <h1 className="font-display text-xl sm:text-2xl md:text-[1.75rem] lg:text-[2.05rem] font-semibold text-white leading-[1.45] max-w-4xl tracking-tight drop-shadow-sm">
+              Abhinav Enterprises delivers disciplined execution across Highways, Bridges,
+              Residential, Commercial, Industrial &amp; Turnkey Civil Infrastructure—engineered for
+              structural resilience and on-schedule handover.
+            </h1>
 
-                <h1 className="hero-stagger font-display text-2xl sm:text-3xl lg:text-[2.15rem] xl:text-[2.45rem] font-extrabold text-brand-ink leading-[1.14] tracking-tight">
-                  {siteConfig.heroHeadline}
-                </h1>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+              <Link
+                to="/contact"
+                className="group inline-flex items-center gap-2 rounded-lg bg-brand-gold hover:bg-brand-gold-dark text-brand-ink font-bold text-sm px-7 py-3.5 min-h-[48px] shadow-lg transition-colors"
+              >
+                <span>Contact Us</span>
+                <ChevronRight
+                  className="w-4 h-4 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
 
-                <p className="hero-stagger text-sm sm:text-[0.95rem] text-brand-slate leading-relaxed max-w-xl">
-                  <strong className="font-semibold text-brand-ink">Abhinav Enterprises</strong>{' '}
-                  delivers disciplined execution across{' '}
-                  <strong className="font-semibold text-brand-green">
-                    Highways, Bridges, Residential, Commercial, Industrial &amp; Turnkey Civil
-                    Infrastructure
-                  </strong>
-                  —engineered for structural resilience and on-schedule handover.
-                </p>
+              <Link
+                to="/projects"
+                className="inline-flex items-center gap-2 rounded-lg bg-brand-green/90 hover:bg-brand-green text-white border border-white/35 font-bold text-sm px-7 py-3.5 min-h-[48px] shadow-lg backdrop-blur-xs transition-colors"
+              >
+                <span>Projects</span>
+                <ArrowUpRight className="w-4 h-4 text-brand-gold" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
 
-                <div className="hero-stagger flex flex-wrap items-center gap-3 pt-0.5">
-                  <Link
-                    to="/contact"
-                    className="group inline-flex items-center gap-2 rounded-lg bg-brand-green hover:bg-brand-green-dark text-white font-bold text-xs sm:text-sm px-5 py-2.5 min-h-[44px] shadow-sm transition-all"
-                  >
-                    <span>Contact Us</span>
-                    <ChevronRight
-                      className="w-4 h-4 text-brand-gold transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
+          {/* Unobtrusive WCAG 2.2.2 Slideshow Controls */}
+          <div className="absolute bottom-5 inset-x-0 z-10">
+            <div className="site-shell flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2" role="group" aria-label="Hero slide selection">
+                {heroSlides.map((slide, idx) => {
+                  const active = idx === activeSlide;
+                  return (
+                    <button
+                      key={slide.src}
+                      type="button"
+                      onClick={() => setActiveSlide(idx)}
+                      aria-label={`Show slide ${idx + 1} of ${heroSlides.length}`}
+                      aria-current={active ? 'true' : undefined}
+                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                        active ? 'w-9 bg-brand-gold' : 'w-4 bg-white/45 hover:bg-white/75'
+                      }`}
                     />
-                  </Link>
-
-                  <Link
-                    to="/projects"
-                    className="inline-flex items-center gap-2 rounded-lg border border-brand-green/25 bg-white hover:border-brand-green text-brand-green font-semibold text-xs sm:text-sm px-4 py-2.5 min-h-[44px] transition-colors"
-                  >
-                    <span>Explore Projects</span>
-                    <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-
-                {/* Hero Client Placeholder Strip (Echoing Concord Reference) */}
-                <div className="hero-stagger pt-3 border-t border-brand-border/80">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-brand-ink">
-                      Our Clients &amp; Partner Sectors:
-                    </p>
-                    <Link
-                      to="/clients"
-                      className="text-xs font-semibold text-brand-green hover:underline"
-                    >
-                      Client Slots &rarr;
-                    </Link>
-                  </div>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    {clientPlaceholders.slice(0, 4).map((client) => (
-                      <div
-                        key={client.id}
-                        className="rounded-lg bg-white border border-brand-border px-2.5 py-2 flex flex-col justify-between min-h-[54px] shadow-2xs"
-                      >
-                        <span className="text-[9px] font-bold tracking-wider text-brand-gold-dark uppercase">
-                          {client.slotCode}
-                        </span>
-                        <span className="text-[11px] font-semibold text-brand-slate leading-tight mt-0.5">
-                          {client.name}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                  );
+                })}
               </div>
 
-              {/* Right Column: Concord-Inspired Diagonal Faceted Infrastructure Collage */}
-              <div className="lg:col-span-6">
-                <div className="hero-collage-panel relative w-full h-[290px] sm:h-[340px] lg:h-[385px] xl:h-[410px] rounded-2xl bg-white p-2 shadow-lg border border-brand-border">
-                  <div className="relative h-full w-full overflow-hidden rounded-xl bg-white">
-                    {/* Facet 1: Top Highway Interchange */}
-                    <div className="hero-facet-1 group absolute inset-0 overflow-hidden bg-brand-surface">
-                      <img
-                        src="/images/hero-highway.webp"
-                        alt="Multi-lane expressway interchange and concrete flyover constructed for regional corridor connectivity"
-                        width={1376}
-                        height={768}
-                        fetchPriority="high"
-                        loading="eager"
-                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-
-                    {/* Facet 2: Right Cable-Stayed & Concrete Bridge Wedge */}
-                    <div className="hero-facet-2 group absolute inset-0 overflow-hidden bg-brand-surface">
-                      <img
-                        src="/images/hero-bridge.webp"
-                        alt="Prestressed concrete and cable-stayed river bridge engineering at sunrise"
-                        width={1376}
-                        height={768}
-                        fetchPriority="high"
-                        loading="eager"
-                        className="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-
-                    {/* Facet 3: Bottom-Left Commercial High-Rise & Cranes */}
-                    <div className="hero-facet-3 group absolute inset-0 overflow-hidden bg-brand-surface">
-                      <img
-                        src="/images/hero-commercial.webp"
-                        alt="Modern commercial concrete and steel tower construction with tower cranes"
-                        width={1376}
-                        height={768}
-                        loading="eager"
-                        className="h-full w-full object-cover object-left-bottom transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-
-                    {/* Facet 4: Bottom-Right Civil Engineer Inspecting Blueprints */}
-                    <div className="hero-facet-4 group absolute inset-0 overflow-hidden bg-brand-surface">
-                      <img
-                        src="/images/hero-engineer.webp"
-                        alt="Civil engineer in yellow hard hat and dark green safety vest reviewing site blueprints"
-                        width={1376}
-                        height={768}
-                        loading="eager"
-                        className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <button
+                type="button"
+                onClick={() => setIsPaused((p) => !p)}
+                aria-label={isPaused ? 'Play background slideshow' : 'Pause background slideshow'}
+                className="inline-flex items-center justify-center rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white min-w-[40px] min-h-[40px] transition-colors cursor-pointer"
+              >
+                {isPaused ? (
+                  <Play className="w-4 h-4 text-brand-gold" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-4 h-4 text-white" aria-hidden="true" />
+                )}
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Full-Bleed Golden Yellow Foundation Bar (Concord Reference Bottom Strip) */}
+        {/* Full-Bleed Golden Yellow Foundation Bar */}
         <div className="relative w-full bg-brand-gold text-brand-ink shadow-md">
           <div className="site-shell">
             <div className="grid grid-cols-1 md:grid-cols-12 items-stretch">
@@ -322,6 +267,46 @@ export function HomePage() {
                 </p>
                 <p className="mt-1.5 text-sm font-bold text-brand-ink">{stat.label}</p>
                 <p className="mt-0.5 text-xs text-brand-muted">{stat.note}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </RevealSection>
+
+      {/* 2B. OUR CLIENTS LOGO PLACEHOLDER STRIP */}
+      <RevealSection className="py-10 bg-brand-canvas border-b border-brand-border">
+        <div className="site-shell">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6" data-reveal>
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
+                Our Clients &amp; Partner Sectors
+              </p>
+              <h2 className="font-display text-xl sm:text-2xl font-extrabold text-brand-ink mt-1">
+                Authorized Client Partner Slots
+              </h2>
+            </div>
+            <Link
+              to="/clients"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:text-brand-gold-dark w-fit"
+            >
+              <span>View All Client Slots</span>
+              <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+            {clientPlaceholders.map((client) => (
+              <div
+                key={client.id}
+                data-reveal
+                className="rounded-xl bg-white border border-brand-border p-4 flex flex-col justify-between min-h-[82px] shadow-2xs transition-colors hover:border-brand-gold"
+              >
+                <span className="text-[10px] font-bold tracking-wider text-brand-gold-dark uppercase">
+                  {client.slotCode}
+                </span>
+                <span className="text-xs font-bold text-brand-ink leading-snug mt-1.5">
+                  {client.name}
+                </span>
               </div>
             ))}
           </div>
