@@ -13,8 +13,6 @@ import {
   ShieldCheck,
   Clock,
   Award,
-  Pause,
-  Play,
 } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import {
@@ -57,19 +55,18 @@ export function HomePage() {
 
   const [activeServiceCat, setActiveServiceCat] = useState('All Services');
   const [activeSlide, setActiveSlide] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
   const heroRef = useRef(null);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced || isPaused) return;
+    if (prefersReduced) return;
 
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroSlides.length);
     }, 4500);
 
     return () => clearInterval(timer);
-  }, [isPaused]);
+  }, []);
 
   const filteredServices =
     activeServiceCat === 'All Services'
@@ -137,42 +134,6 @@ export function HomePage() {
                 <span>Projects</span>
                 <ArrowUpRight className="w-4 h-4 text-brand-gold" aria-hidden="true" />
               </Link>
-            </div>
-          </div>
-
-          {/* Unobtrusive WCAG 2.2.2 Slideshow Controls */}
-          <div className="absolute bottom-5 inset-x-0 z-10">
-            <div className="site-shell flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2" role="group" aria-label="Hero slide selection">
-                {heroSlides.map((slide, idx) => {
-                  const active = idx === activeSlide;
-                  return (
-                    <button
-                      key={slide.src}
-                      type="button"
-                      onClick={() => setActiveSlide(idx)}
-                      aria-label={`Show slide ${idx + 1} of ${heroSlides.length}`}
-                      aria-current={active ? 'true' : undefined}
-                      className={`h-1.5 rounded-full transition-all cursor-pointer ${
-                        active ? 'w-9 bg-brand-gold' : 'w-4 bg-white/45 hover:bg-white/75'
-                      }`}
-                    />
-                  );
-                })}
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setIsPaused((p) => !p)}
-                aria-label={isPaused ? 'Play background slideshow' : 'Pause background slideshow'}
-                className="inline-flex items-center justify-center rounded-full bg-black/45 hover:bg-black/65 border border-white/25 text-white min-w-[40px] min-h-[40px] transition-colors cursor-pointer"
-              >
-                {isPaused ? (
-                  <Play className="w-4 h-4 text-brand-gold" aria-hidden="true" />
-                ) : (
-                  <Pause className="w-4 h-4 text-white" aria-hidden="true" />
-                )}
-              </button>
             </div>
           </div>
         </div>
