@@ -239,19 +239,13 @@ export function HomePage() {
       {/* 2. COMPANY STATISTICS SECTION (Placeholder Metrics with Clean Transparency) */}
       <RevealSection className="py-10 sm:py-12 bg-white border-b border-brand-border">
         <div className="site-shell">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6" data-reveal>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
-                Corporate Footprint
-              </p>
-              <h2 className="font-display text-2xl font-extrabold text-brand-ink mt-1">
-                Operational Scale &amp; Readiness
-              </h2>
-            </div>
-            <p className="text-xs font-medium text-brand-muted bg-brand-canvas border border-brand-border rounded-full px-3.5 py-1.5 w-fit">
-              Editable KPI placeholders — update verified figures in{' '}
-              <code className="text-brand-green font-semibold">src/data/siteData.js</code>
+          <div className="mb-6" data-reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
+              Corporate Footprint
             </p>
+            <h2 className="font-display text-2xl font-extrabold text-brand-ink mt-1">
+              Operational Scale &amp; Readiness
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -515,9 +509,7 @@ export function HomePage() {
                 Selected Project Templates &amp; Execution Showcase
               </h2>
               <p className="mt-1.5 text-sm text-brand-muted">
-                Representative portfolio structure showcasing completed and ongoing engineering
-                works. Editable directly in{' '}
-                <code className="text-brand-green font-semibold">src/data/projects.js</code>.
+                Representative portfolio highlighting completed and ongoing civil engineering works.
               </p>
             </div>
 

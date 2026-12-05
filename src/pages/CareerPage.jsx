@@ -154,19 +154,13 @@ export function CareerPage() {
       {/* Open Roles List */}
       <RevealSection className="py-11 sm:py-14 bg-brand-canvas border-y border-brand-border">
         <div className="site-shell">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10" data-reveal>
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
-                Open Role Templates
-              </p>
-              <h2 className="font-display text-3xl font-extrabold text-brand-ink mt-1">
-                Current Recruitment Requirements
-              </h2>
-            </div>
-            <p className="text-xs font-medium text-brand-muted">
-              Role locations &amp; experience bands are editable in{' '}
-              <code className="text-brand-green font-semibold">src/data/siteData.js</code>
+          <div className="mb-10" data-reveal>
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-green">
+              Open Role Templates
             </p>
+            <h2 className="font-display text-3xl font-extrabold text-brand-ink mt-1">
+              Current Recruitment Requirements
+            </h2>
           </div>
 
           <div className="space-y-4">

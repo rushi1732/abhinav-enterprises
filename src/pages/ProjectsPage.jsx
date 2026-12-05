@@ -39,18 +39,6 @@ export function ProjectsPage() {
 
       <section className="py-12 sm:py-16 bg-white">
         <div className="site-shell">
-          {/* Editable Source Data Notice */}
-          <div className="mb-8 rounded-xl border border-brand-border bg-brand-canvas px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-brand-slate">
-            <span>
-              <strong>Portfolio Source:</strong> Project entries, images, categories, and statuses
-              are easily editable inside{' '}
-              <code className="font-semibold text-brand-green">src/data/projects.js</code>.
-            </span>
-            <span className="font-bold text-brand-green">
-              Showing {filteredProjects.length} of {projectsData.length} Entries
-            </span>
-          </div>
-
           {/* Filter Bar: Category + Status */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 pb-8 border-b border-brand-border">
             {/* Category Tabs */}

@@ -94,9 +94,8 @@ export function ClientsPage() {
                 Authorized Client Partner Slots
               </h2>
               <p className="mt-2 text-sm text-brand-slate">
-                In accordance with brand authenticity standards, no unverified third-party corporate
-                trademarks are displayed. Replace slots below with authorized client logos in{' '}
-                <code className="font-semibold text-brand-green">src/data/siteData.js</code>.
+                Authorized client and institutional partner reference slots across public works,
+                industrial, commercial, and residential sectors.
               </p>
             </div>
             <Link

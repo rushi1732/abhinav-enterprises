@@ -30,7 +30,7 @@ export function ContactPage() {
       <PageHeader
         eyebrow="Project & Tender Desk"
         title="Contact Abhinav Enterprises"
-        description="Submit your project requirements, tender invitation, or civil consultation inquiry. Office contact details and map coordinates can be customized in src/data/siteData.js."
+        description="Submit your project requirements, tender invitation, or civil engineering consultation inquiry to connect with our team."
         breadcrumbs={[{ label: 'Contact Us' }]}
       />
 
@@ -140,12 +140,8 @@ export function ContactPage() {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <h2 className="font-display text-xl sm:text-2xl font-extrabold text-brand-ink">
-                  Office Location Map (Placeholder Pin)
+                  Office Location Map
                 </h2>
-                <p className="text-xs text-brand-muted mt-0.5">
-                  Update the Google Maps embed address inside{' '}
-                  <code className="font-semibold text-brand-green">src/data/siteData.js</code>.
-                </p>
               </div>
               <a
                 href={siteConfig.contact.googleMapsDirectionsUrl}

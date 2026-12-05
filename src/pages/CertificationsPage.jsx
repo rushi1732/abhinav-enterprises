@@ -1,5 +1,4 @@
-import { Link } from 'react-router-dom';
-import { Award, ShieldCheck, CheckCircle2, FileCheck2, HardHat, ChevronRight } from 'lucide-react';
+import { Award, ShieldCheck, CheckCircle2, HardHat } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHeader } from '../components/PageHeader';
 import { RevealSection } from '../components/MotionPrimitives';
@@ -29,31 +28,9 @@ export function CertificationsPage() {
         breadcrumbs={[{ label: 'Company', to: '/about' }, { label: 'Certifications' }]}
       />
 
-      {/* Compliance Notice + Cards */}
+      {/* Certification & Compliance Cards */}
       <RevealSection className="py-11 sm:py-14 bg-white">
         <div className="site-shell">
-          <div
-            data-reveal
-            className="mb-10 rounded-xl border border-brand-gold/50 bg-brand-gold-soft/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-          >
-            <div className="flex items-start gap-3">
-              <FileCheck2 className="w-5 h-5 text-brand-green shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="text-sm text-brand-ink">
-                <strong>Placeholder Transparency:</strong> Certificate registration numbers and
-                accreditation dates below are structured placeholders editable in{' '}
-                <code className="font-semibold text-brand-green">src/data/siteData.js</code> once
-                copies are supplied.
-              </p>
-            </div>
-            <Link
-              to="/contact"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-green hover:underline shrink-0"
-            >
-              <span>Request PQ Dossier</span>
-              <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {certificationPlaceholders.map((cert) => (
               <article
