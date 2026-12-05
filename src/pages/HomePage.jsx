@@ -83,7 +83,7 @@ export function HomePage() {
         className="relative w-full overflow-hidden bg-brand-green-dark"
         aria-label="Infrastructure Showcase"
       >
-        <div className="relative w-full h-[100dvh] min-h-[540px] max-h-[920px] flex items-center justify-center">
+        <div className="relative w-full h-[100dvh] min-h-[540px] max-h-[920px] flex items-end justify-center">
           {/* Background 4-Image Automatic Crossfade Slideshow */}
           <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
             {heroSlides.map((slide, idx) => {
@@ -103,12 +103,12 @@ export function HomePage() {
                 />
               );
             })}
-            {/* Clean atmospheric dark scrim ensuring header and center text contrast */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#091810]/70 via-[#0d1f16]/45 to-[#091810]/75" />
+            {/* Clean atmospheric dark scrim ensuring top header and lower-center text contrast */}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#091810]/70 via-[#0d1f16]/25 to-[#091810]/85" />
           </div>
 
-          {/* Minimal Centered Text & Two Actions Only */}
-          <div className="relative z-10 site-shell pt-16 flex flex-col items-center justify-center text-center">
+          {/* Minimal Centered Text & Two Actions Positioned in Lower Hero Area */}
+          <div className="relative z-10 site-shell pb-12 sm:pb-16 lg:pb-20 flex flex-col items-center justify-end text-center">
             <h1 className="font-display text-sm sm:text-base md:text-lg lg:text-[1.125rem] font-medium text-white/95 leading-relaxed max-w-2xl tracking-normal drop-shadow-sm">
               Abhinav Enterprises delivers disciplined execution across Highways, Bridges,
               Residential, Commercial, Industrial &amp; Turnkey Civil Infrastructure—engineered for
